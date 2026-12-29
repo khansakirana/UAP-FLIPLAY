@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi">
+      <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigasi">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="creator-studio.html" id="creator-studio-menu" class="nav-link active">Creator Studio</a>
+        <span id="nav-user-info" class="nav-user hidden">
+          <span id="nav-user-name"></span>
+          <span id="nav-user-role" class="role-badge"></span>
+        </span>
+        <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+        <a href="register.html" id="nav-register-link" class="btn btn-primary btn-sm">Daftar</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-secondary btn-sm hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Creator Studio</h1>
+        <p>Kelola konten FlipPlay: tambah media baru, unggah gambar cover dengan <code>FormData</code>, ubah, atau hapus konten.</p>
+      </div>
+      <div class="studio-actions">
+        <button type="button" id="refresh-studio-btn" class="btn btn-secondary">Muat Ulang</button>
+        <a href="index.html" class="btn btn-primary">Lihat Halaman Utama</a>
+      </div>
+    </section>
+
+    <div id="studio-alert" class="hidden" role="alert"></div>
+
+    <div class="studio-layout">
+      <!-- Form Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="form-title">Tambah Konten Baru</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary btn-sm hidden">Batal Edit</button>
+        </div>
+
+        <form id="media-form" novalidate>
+          <input type="hidden" id="editing-id" value="">
+
+          <div class="form-group">
+            <label for="title">Judul Media *</label>
+            <input type="text" id="title" name="title" placeholder="Contoh: Solo Leveling">
+            <small id="error-title" class="field-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategori *</label>
+            <select id="category" name="category">
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Anime">Anime</option>
+              <option value="Manga">Manga</option>
+              <option value="Light Novel">Light Novel</option>
+              <option value="Movie">Movie</option>
+              <option value="Series">Series</option>
+            </select>
+            <small id="error-category" class="field-error"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="episodes">Episode</label>
+              <input type="number" id="episodes" name="episodes" min="0" placeholder="12">
+              <small id="error-episodes" class="field-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="format">Format</label>
+              <input type="text" id="format" name="format" placeholder="Digital / TV">
+              <small id="error-format" class="field-error"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea id="description" name="description" placeholder="Ringkasan singkat konten..."></textarea>
+            <small id="error-description" class="field-error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="file_path">Cover / Thumbnail</label>
+            <input type="file" id="file_path" name="file_path" accept="image/jpeg,image/png,image/webp">
+            <small class="form-hint">Format: jpg, jpeg, png, webp (maks 10 MB). Opsional saat update.</small>
+            <small id="error-file_path" class="field-error"></small>
+            <div id="image-preview" class="image-preview hidden">
+              <img id="image-preview-img" src="" alt="Preview cover">
+            </div>
+          </div>
+
+          <button type="submit" id="media-submit-btn" class="btn btn-primary" style="width: 100%;">Simpan Konten</button>
+        </form>
+      </section>
+
+      <!-- List Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daftar Konten FlipPlay</h2>
+          <span id="studio-count" class="pagination-info">0 item</span>
+        </div>
+
+        <div id="studio-status" class="status-bar hidden">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="studio-status-text">Memuat konten Creator Studio...</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="media-table">
+            <thead>
+              <tr>
+                <th>Cover</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Detail</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="studio-media-body"></tbody>
+          </table>
+        </div>
+
+        <div id="studio-empty" class="empty-state hidden" style="margin-top: 1rem;">
+          <h3>Belum ada konten</h3>
+          <p>Tambahkan konten pertama kamu melalui form di samping.</p>
+        </div>
+
+        <nav id="studio-pagination" class="pagination" aria-label="Pagination Creator Studio"></nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">FlipPlay Creator Studio</span>
+      <span>Protected Route (JWT + RBAC Creator)</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>

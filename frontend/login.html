@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FlipPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi">
+      <label for="nav-toggle" class="nav-hamburger" aria-label="Toggle navigasi">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="creator-studio.html" id="creator-studio-menu" class="nav-link hidden">Creator Studio</a>
+        <a href="login.html" id="nav-login-link" class="nav-link active">Login</a>
+        <a href="register.html" id="nav-register-link" class="btn btn-primary btn-sm">Daftar</a>
+        <button type="button" id="nav-logout-btn" class="btn btn-secondary btn-sm hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <h1>Masuk ke FlipPlay</h1>
+      <p class="auth-subtitle">Login menggunakan akun kamu untuk melanjutkan.</p>
+
+      <div id="login-alert" class="hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="contoh@flipplay.test" autocomplete="email">
+          <small id="error-email" class="field-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="current-password">
+          <small id="error-password" class="field-error"></small>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <p class="auth-footer">
+        Belum punya akun? <a href="register.html">Daftar sekarang</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">FlipPlay &mdash; Katalog Media Hiburan</span>
+      <span>Demo Modul 6 &mdash; Integrasi Frontend, Dokumentasi &amp; Deployment</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
